@@ -783,7 +783,7 @@ export function FooterSection({ lang }: { lang: Language }) {
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#E8CB78]/16">
           <div className="md:col-span-5 space-y-4">
-            <LuxLogo variant="emblem" tone="navy-bg" className="max-w-[190px]" />
+            <LuxLogo variant="emblem" tone="navy-bg" />
             <p className="font-arabic text-xl text-[#E8CB78]" dir="rtl">
               {SITE_CONFIG.taglineAr}
             </p>

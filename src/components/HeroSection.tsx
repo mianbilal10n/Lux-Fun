@@ -13,7 +13,6 @@ import {
   trackWhatsAppClick,
 } from '../config/siteConfig';
 import { Language, TRANSLATIONS } from '../config/translations';
-import { LuxLogo } from './LuxLogo';
 import {
   BalloonPopButton,
   FloatingBalloons,
@@ -102,16 +101,6 @@ export function HeroSection({ lang, onPlanClick }: HeroSectionProps) {
           style={reduced ? undefined : { y: textY }}
           className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 text-center"
         >
-          {/* Floating Gold Crown Emblem with shimmer */}
-          <motion.div
-            initial={reduced ? undefined : { opacity: 0, y: 18, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="flex justify-center mb-4 sm:mb-6"
-          >
-            <LuxLogo variant="emblem" tone="navy-bg" shimmer className="max-w-[155px] sm:max-w-[185px]" />
-          </motion.div>
-
           {/* Small wide-spaced uppercase gold label */}
           <motion.p
             initial={reduced ? undefined : { opacity: 0, y: 12 }}

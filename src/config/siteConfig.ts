@@ -13,6 +13,7 @@ export interface OpeningHourEntry {
 
 export const SITE_CONFIG = {
   brandName: 'Lux Fun Events',
+  logoUrl: '/assets/aistudio/IMG_20261226_065840_42da241d.jpg',
   taglineEn: 'Celebrate in Style',
   taglineAr: 'احتفل بأناقة',
   cityEn: 'Al Ain, Abu Dhabi Emirate, United Arab Emirates',

@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf6ea;
+  --color-champagne: #f3e9d2;
+  --color-navy: #14192b;
+  --color-navy-deep: #0e1220;
+  --color-blush: #f4dcd6;
+  --color-taupe: #6a6155;
+  --color-hairline: #e7dcc3;
+  --color-gold-dark: #9c7a27;
+  --color-gold-mid: #b8923a;
+  --color-gold-light: #e8cb78;
+  --color-gold-pale: #f2e1a6;
+
+  --font-logo: "Cinzel", "Cormorant Garamond", serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+}
+
+:root {
+  color-scheme: light;
+  --gold-gradient: linear-gradient(125deg, #9c7a27 0%, #c8a246 28%, #e8cb78 52%, #b8923a 76%, #9c7a27 100%);
+  --gold-gradient-horizontal: linear-gradient(90deg, #9c7a27 0%, #e8cb78 50%, #b8923a 100%);
+}
+
+html {
+  background-color: #fbf6ea;
+  color: #14192b;
+  font-family: var(--font-body);
+  scroll-behavior: auto; /* Lenis manages smooth scroll without double smoothing */
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-body);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: #fbf6ea;
+}
+
+/* Custom editorial fonts */
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Gold foil typography */
+.text-gold-foil {
+  background: var(--gold-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-foil-dark {
+  background: linear-gradient(125deg, #7e6018 0%, #a58025 32%, #c9a13e 54%, #8d6d1d 84%, #7e6018 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-foil {
+  background: var(--gold-gradient);
+  background-size: 200% 100%;
+}
+
+.border-gold-foil {
+  border-image: var(--gold-gradient) 1;
+}
+
+/* Outlined editorial italic marquee & footer text */
+.text-outline-gold {
+  -webkit-text-stroke: 1px rgba(184, 146, 58, 0.55);
+  color: transparent;
+}
+
+.text-outline-gold-navy {
+  -webkit-text-stroke: 1px rgba(232, 203, 120, 0.34);
+  color: transparent;
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Soft baroque arch clip */
+.arch-mask {
+  border-radius: 9999px 9999px 6px 6px;
+}
+
+.arch-mask-tall {
+  border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
+}
+
+/* Subtle gold shimmer animation */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+/* Infinite marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+html[dir="rtl"] .animate-marquee {
+  animation-name: marqueeScrollRtl;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Floating WhatsApp ring and gentle 6s bounce */
+@keyframes waRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes waGentleBounce {
+  0%, 82%, 100% {
+    transform: translateY(0);
+  }
+  87% {
+    transform: translateY(-7px);
+  }
+  91% {
+    transform: translateY(0);
+  }
+  95% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-wa-ring {
+  animation: waRingPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-wa-bounce {
+  animation: waGentleBounce 6s ease-in-out infinite;
+}
+
+/* Button gold wipe hover */
+.btn-gold-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-gold-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold-gradient);
+  transform: translateX(-101%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[dir="rtl"] .btn-gold-wipe::before {
+  transform: translateX(101%);
+}
+
+.btn-gold-wipe:hover::before,
+.btn-gold-wipe:focus-visible::before {
+  transform: translateX(0);
+}
+
+/* Focus visible luxury outline */
+:focus-visible {
+  outline: 2px solid #9c7a27;
+  outline-offset: 3px;
+}
+
+/* Tabular numerals helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-gold-shimmer,
+  .animate-wa-ring,
+  .animate-wa-bounce {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lux Fun Events",
+  "description": "Luxury party and event planning studio in Al Ain, United Arab Emirates. Birthdays, children's parties, baby showers, anniversaries, and corporate galas crafted in gold-crown style.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
